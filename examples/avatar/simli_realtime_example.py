@@ -68,7 +68,7 @@ async def start_session(context: JobContext):
     # Initialize Simli Avatar
     simli_config = SimliConfig(
         apiKey=os.getenv("SIMLI_API_KEY"),
-        # faceId=os.getenv("SIMLI_FACE_ID"),  # Optional - has default value
+        faceId=os.getenv("SIMLI_FACE_ID"),  # Optional - has default value
     )
     simli_avatar = SimliAvatar(config=simli_config)
 
@@ -93,7 +93,7 @@ async def start_session(context: JobContext):
 
 def make_context() -> JobContext:
     room_options = RoomOptions(
-        room_id="YOUR_MEETING_ID",  # Replace it with your actual meetingID
+        room_id=os.getenv("ROOM_ID"),  # Replace it with your actual meetingID
         # auth_token = "<VIDEOSDK_AUTH_TOKEN>",  # When VIDEOSDK_AUTH_TOKEN is set in .env - DON'T include videosdk_auth
         name="Simli Avatar Realtime Agent",
         playground=False 
